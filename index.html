@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Практична №4 - Картка статті</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --very-dark-grayish-blue: hsl(217, 19%, 35%);
+      --desaturated-dark-blue: hsl(214, 17%, 51%);
+      --grayish-blue: hsl(212, 23%, 69%);
+      --light-grayish-blue: hsl(210, 46%, 95%);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Manrope', sans-serif;
+      font-size: 13px;
+      background-color: var(--light-grayish-blue);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    /* Картка */
+    .card {
+      display: flex;
+      max-width: 730px;
+      height: 280px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      overflow: visible;
+    }
+
+    .card__image {
+      flex: 0 0 285px;
+    }
+
+    .card__image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-top-left-radius: 10px;
+      border-bottom-left-radius: 10px;
+    }
+
+    .card__content {
+      padding: 35px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+
+    .card__title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--very-dark-grayish-blue);
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+
+    .card__description {
+      color: var(--desaturated-dark-blue);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .card__footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .author {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .author__avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+    }
+
+    .author__name {
+      display: block;
+      font-weight: 700;
+      color: var(--very-dark-grayish-blue);
+    }
+
+    .author__date {
+      color: var(--grayish-blue);
+    }
+
+    /* Меню SHARE */
+    .share-container {
+      position: relative;
+    }
+
+    .btn-share {
+      background-color: var(--light-grayish-blue);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: all 0.3s ease;
+      z-index: 20;
+    }
+
+    .share-menu {
+      display: none;
+      position: absolute;
+      bottom: 55px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: var(--very-dark-grayish-blue);
+      padding: 18px 35px;
+      border-radius: 10px;
+      align-items: center;
+      gap: 15px;
+      z-index: 10;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    .share-menu::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 10px solid transparent;
+      border-right: 10px solid transparent;
+      border-top: 10px solid var(--very-dark-grayish-blue);
+    }
+
+    .share-menu span {
+      color: var(--grayish-blue);
+      letter-spacing: 5px;
+      font-weight: 500;
+      font-size: 11px;
+    }
+
+    .share-menu svg {
+      cursor: pointer;
+      fill: white;
+      transition: opacity 0.2s;
+    }
+
+    .share-menu svg:hover {
+      opacity: 0.7;
+    }
+
+    .btn-share--active {
+      background-color: var(--desaturated-dark-blue) !important;
+    }
+
+    .btn-share--active svg path {
+      fill: white;
+    }
+
+    .share-menu--show {
+      display: flex !important;
+    }
+  </style>
+</head>
+<body>
+
+  <main>
+    <article class="card">
+      <div class="card__image">
+        <img src="assets/images/blog_image.png" alt="Waymo car">
+      </div>
+
+      <div class="card__content">
+        <h2 class="card__title">Waymo Is A Trillion-Dollar Opportunity. Google Just Needs To Seize It</h2>
+        <p class="card__description">The self-driving tech unit is expanding but if Alphabet pushed harder, Waymo could dominate a new market with the potential to generate more revenue than its ad business.</p>
+
+        <div class="card__footer">
+          <div class="author">
+            <img src="assets/images/avatar_male.png" alt="Автор" class="author__avatar">
+            <div class="author__text">
+              <span class="author__name">Матвієнко Дмитро</span>
+              <span class="author__date">21 April 2026</span>
+            </div>
+          </div>
+
+          <div class="share-container">
+            <button class="btn-share" id="shareBtn" title="Share">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="13"><path fill="#6E8098" d="M15 6.495L8.766.014V3.88H7.441C3.33 3.88 0 7.039 0 10.936v2.049l.589-.612C2.59 10.294 5.422 9.11 8.39 9.11h.375v3.867L15 6.495z"/></svg>
+            </button>
+
+            <div class="share-menu" id="shareMenu">
+              <span>SHARE</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><path d="M18.896 0H1.104C.494 0 0 .494 0 1.104v17.793C0 19.506.494 20 1.104 20h9.58v-7.745H8.076V9.237h2.606V7.01c0-2.583 1.578-3.99 3.883-3.99 1.104 0 2.052.082 2.329.119v2.7h-1.598c-1.254 0-1.496.597-1.496 1.47v1.928h2.989l-.39 3.018h-2.6V20h5.098c.608 0 1.102-.494 1.102-1.104V1.104C20 .494 19.506 0 18.896 0z"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="21" height="18"><path d="M20.667 2.797a8.192 8.192 0 01-2.357.646 4.11 4.11 0 001.804-2.27 8.22 8.22 0 01-2.606.996A4.096 4.096 0 0014.513.873c-2.649 0-4.595 2.472-3.997 5.038a11.648 11.648 0 01-8.457-4.287 4.109 4.109 0 001.27 5.478A4.086 4.086 0 011.48 6.647v.052a4.109 4.109 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85 8.233 8.233 0 01-6.075 1.704 11.616 11.616 0 006.29 1.843c7.548 0 11.813-6.414 11.555-12.13a8.2 8.2 0 002.014-2.083z"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="21" height="20"><path d="M10.5 0C4.701 0 0 4.701 0 10.5c0 4.275 2.554 7.953 6.222 9.613-.088-.798-.166-2.022.034-2.895.18-.785 1.162-4.923 1.162-4.923s-.296-.592-.296-1.47c0-1.378.799-2.407 1.794-2.407.846 0 1.255.635 1.255 1.396 0 .85-.541 2.123-.82 3.301-.234.986.495 1.79 1.467 1.79 1.76 0 3.113-1.857 3.113-4.536 0-2.371-1.704-4.03-4.138-4.03-2.82 0-4.475 2.115-4.475 4.3 0 .851.327 1.764.736 2.262.08.098.092.184.068.281l-.272 1.109c-.044.181-.145.22-.335.133-1.248-.581-2.03-2.407-2.03-3.874 0-3.154 2.292-6.052 6.608-6.052 3.469 0 6.165 2.471 6.165 5.776 0 3.447-2.173 6.22-5.19 6.22-1.013 0-1.965-.526-2.291-1.148l-.623 2.374c-.225.859-.832 1.938-1.239 2.597.982.303 2.022.466 3.1.466 5.799 0 10.5-4.701 10.5-10.5S16.299 0 10.5 0z"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const shareBtn = document.getElementById('shareBtn');
+      const shareMenu = document.getElementById('shareMenu');
+
+      shareBtn.addEventListener('click', (event) => {
+        event.stopPropagation();
+        shareMenu.classList.toggle('share-menu--show');
+        shareBtn.classList.toggle('btn-share--active');
+      });
+
+      window.addEventListener('click', (event) => {
+        if (!shareMenu.contains(event.target) && !shareBtn.contains(event.target)) {
+          shareMenu.classList.remove('share-menu--show');
+          shareBtn.classList.remove('btn-share--active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
